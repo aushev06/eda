@@ -1,10 +1,11 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { ArrowLeft, Bell, Gift, LogOut, MapPin, ShoppingBag, User } from 'lucide-react';
+import { ArrowLeft, Bell, Gift, LogOut, MapPin, ShoppingBag, User, UtensilsCrossed } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { index as lunchIndex } from '@/routes/account/lunch';
 
 type Props = {
     title: string;
-    active: 'profile' | 'orders' | 'addresses' | 'bonuses' | 'notifications';
+    active: 'profile' | 'orders' | 'lunch' | 'addresses' | 'bonuses' | 'notifications';
     children: ReactNode;
 };
 
@@ -53,6 +54,13 @@ export function AccountLayout({ title, active, children }: Props) {
                             </NavLink>
                             <NavLink href="/account/orders" active={active === 'orders'} icon={<ShoppingBag className="size-4" />}>
                                 История заказов
+                            </NavLink>
+                            <NavLink
+                                href={lunchIndex.url()}
+                                active={active === 'lunch'}
+                                icon={<UtensilsCrossed className="size-4" />}
+                            >
+                                Обеды
                             </NavLink>
                             <NavLink href="/account/bonuses" active={active === 'bonuses'} icon={<Gift className="size-4" />}>
                                 Бонусы

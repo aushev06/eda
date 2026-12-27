@@ -48,4 +48,14 @@ class Customer extends Model implements AuthenticatableContract
     {
         return $this->hasMany(CustomerNotification::class);
     }
+
+    public function lunchSubscription(): HasOne
+    {
+        return $this->hasOne(LunchSubscription::class);
+    }
+
+    public function lunchMemberships(): HasMany
+    {
+        return $this->hasMany(LunchCompanyMember::class);
+    }
 }

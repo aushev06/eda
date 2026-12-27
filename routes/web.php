@@ -3,7 +3,10 @@
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Customer\AccountController;
 use App\Http\Controllers\Customer\AuthController as CustomerAuthController;
+use App\Http\Controllers\Customer\LunchCompanyController;
+use App\Http\Controllers\Customer\LunchSubscriptionController;
 use App\Http\Controllers\Customer\NotificationsController;
+use App\Http\Controllers\LunchController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\PromoController;
@@ -20,6 +23,12 @@ Route::get('/orders/{number}/thanks', [OrderController::class, 'thanks'])
     ->name('orders.thanks');
 
 Route::post('/promo-codes/validate', [PromoController::class, 'validateCode'])->name('promo.validate');
+
+// Lunch subscriptions
+Route::get('/lunch', [LunchController::class, 'index'])->name('lunch.index');
+Route::get('/lunch/join/{token}', [LunchController::class, 'join'])
+    ->where('token', '[a-z0-9]+')
+    ->name('lunch.join');
 
 // Table QR entry
 Route::get('/t/{token}', [TableController::class, 'enter'])
@@ -43,6 +52,25 @@ Route::middleware('auth:customer')->prefix('account')->name('account.')->group(f
     Route::get('/addresses', [AccountController::class, 'addresses'])->name('addresses');
     Route::post('/addresses', [AccountController::class, 'storeAddress'])->name('addresses.store');
     Route::delete('/addresses/{address}', [AccountController::class, 'destroyAddress'])->name('addresses.destroy');
+
+    Route::prefix('lunch')->name('lunch.')->group(function () {
+        Route::get('/', [LunchSubscriptionController::class, 'index'])->name('index');
+        Route::put('/', [LunchSubscriptionController::class, 'store'])->name('store');
+        Route::patch('/pause', [LunchSubscriptionController::class, 'togglePause'])->name('pause');
+        Route::delete('/', [LunchSubscriptionController::class, 'destroy'])->name('destroy');
+        Route::put('/days/{date}', [LunchSubscriptionController::class, 'select'])
+            ->where('date', '\d{4}-\d{2}-\d{2}')
+            ->name('select');
+
+        Route::post('/join/{token}', [LunchCompanyController::class, 'join'])->name('companies.join');
+        Route::get('/companies/{company}', [LunchCompanyController::class, 'show'])->name('companies.show');
+        Route::put('/companies/{company}/days/{date}', [LunchCompanyController::class, 'select'])
+            ->where('date', '\d{4}-\d{2}-\d{2}')
+            ->name('companies.select');
+        Route::post('/companies/{company}/members/{member}/remind', [LunchCompanyController::class, 'remind'])
+            ->scopeBindings()
+            ->name('companies.remind');
+    });
 
     Route::get('/notifications', [NotificationsController::class, 'index'])->name('notifications');
     Route::post('/notifications/read-all', [NotificationsController::class, 'markAllRead'])->name('notifications.read-all');

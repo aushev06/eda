@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { Gift, Hash, ShoppingBag, User, X } from 'lucide-react';
+import { Gift, Hash, ShoppingBag, User, UtensilsCrossed, X } from 'lucide-react';
 import { useCart } from '@/hooks/catalog/use-cart';
+import { index as lunchIndex } from '@/routes/lunch';
 import type { Establishment } from '@/types/catalog';
 import { NotificationsBell } from './notifications-bell';
 
@@ -75,6 +76,15 @@ export function SiteHeader({ establishment }: Props) {
                             Закрыто
                         </span>
                     )}
+
+                    <Link
+                        href={lunchIndex()}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-2 text-sm font-medium text-stone-800 hover:bg-stone-200"
+                        title="Обеды по подписке"
+                    >
+                        <UtensilsCrossed className="size-4" />
+                        <span className="hidden sm:inline">Обеды</span>
+                    </Link>
 
                     <Link
                         href="/loyalty"

@@ -68,7 +68,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('account.index');
+        return redirect()->to($request->session()->pull('customer.intended', route('account.index')));
     }
 
     public function logout(Request $request): RedirectResponse

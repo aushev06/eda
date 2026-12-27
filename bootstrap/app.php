@@ -27,9 +27,16 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->redirectGuestsTo(function (Request $request): string {
-            return $request->is('account*')
-                ? route('customer.login')
-                : route('login');
+            if (! $request->is('account*')) {
+                return route('login');
+            }
+
+            // Kept apart from "url.intended", which belongs to staff logins.
+            if ($request->isMethod('GET') && $request->is('account/lunch*')) {
+                $request->session()->put('customer.intended', $request->fullUrl());
+            }
+
+            return route('customer.login');
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {

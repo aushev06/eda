@@ -36,6 +36,10 @@ class OrderInfolist
                         TextEntry::make('created_at')
                             ->label('Создан')
                             ->dateTime('d.m.Y H:i'),
+                        TextEntry::make('scheduled_for')
+                            ->label('Доставить к')
+                            ->dateTime('d.m.Y H:i', config('lunch.timezone'))
+                            ->visible(fn (Order $record) => $record->scheduled_for !== null),
                     ]),
 
                 Section::make('Клиент')
